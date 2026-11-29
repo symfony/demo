@@ -1,25 +1,24 @@
+# yaml-language-server: $schema=../schema.json
 # see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
+
+    default_locale: '%app.locale%'
 
     # this defines the codes of the locales (languages) available in the application
     # https://symfony.com/doc/current/reference/configuration/framework.html#enabled-locales
     enabled_locales: ['ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'de', 'en', 'es', 'eu', 'fr', 'hr', 'id', 'it', 'ja', 'lt', 'ne', 'nl', 'pl', 'pt_BR', 'ro', 'ru', 'sl', 'sq', 'sr_Cyrl', 'sr_Latn', 'tr', 'uk', 'vi', 'zh_CN']
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    session:
+        isolate_attributes: true
 
     # When using the HTTP Cache, ESI allows to render page fragments separately
     # and with different cache configurations for each fragment
     # https://symfony.com/doc/current/http_cache/esi.html
-    esi: true
-    fragments: true
-
-    property_info:
-        with_constructor_extractor: false
+    #esi: true
+    #fragments: true
 
 when@test:
     framework:
         test: true
-        session:
-            storage_factory_id: session.storage.factory.mock_file

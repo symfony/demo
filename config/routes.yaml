@@ -7,15 +7,14 @@
 # To list all registered routes, run the following command:
 #   php bin/console debug:router
 
-# These lines define a route using YAML configuration. The controller used by
-# the route (FrameworkBundle:Template:template) is a convenient shortcut when
-# the template can be rendered without executing any logic in your own controller.
+# Although templates are usually rendered in controllers and services, you can render
+# static pages that don't need any variables directly from the route definition.
+# Use the template option, which requires TwigBundle:
 # See https://symfony.com/doc/current/templates.html#rendering-a-template-directly-from-a-route
 homepage:
     path: /{_locale}
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController::templateAction
+    template: default/homepage.html.twig
     defaults:
-        template: default/homepage.html.twig
         _locale: '%app.locale%'
 
 controllers:
