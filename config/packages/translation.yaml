@@ -1,16 +1,4 @@
-# See https://symfony.com/doc/current/translation.html
-framework:
-    default_locale: '%app.locale%'
-    translator:
-        # Translations are defined using the ICU Message Format
-        # See https://symfony.com/doc/current/translation/message_format.html
-        default_path: '%kernel.project_dir%/translations'
-        providers:
-#            crowdin:
-#                dsn: '%env(CROWDIN_DSN)%'
-#            loco:
-#                dsn: '%env(LOCO_DSN)%'
-#            lokalise:
-#                dsn: '%env(LOKALISE_DSN)%'
-#            phrase:
-#                dsn: '%env(PHRASE_DSN)%'
+# yaml-language-server: $schema=../schema.json
+translation:
+    default_path: '%kernel.project_dir%/translations'
+    providers:

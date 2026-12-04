@@ -1,13 +1,9 @@
-framework:
-    asset_mapper:
-        # The paths to make available to the asset mapper.
-        paths:
-            - assets/
-        missing_import_mode: strict
-        excluded_patterns:
-            - '*/assets/styles/**/_*.scss'
+# yaml-language-server: $schema=../schema.json
+asset_mapper:
+    excluded_patterns: ['**/assets/styles/*/_*.scss']
+    # The paths to make available to the asset mapper.
+    paths:
+        - assets/
 
-when@prod:
-    framework:
-        asset_mapper:
-            missing_import_mode: warn
+    metadata_dir: '%kernel.project_dir%/var/assets'
+    minimum_release_age: 604800
