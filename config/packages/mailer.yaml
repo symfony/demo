@@ -1,15 +1,3 @@
-framework:
-    mailer:
-        dsn: '%env(MAILER_DSN)%'
-
-when@dev:
-    framework:
-        mailer:
-            # this disables delivery of messages entirely
-            dsn: 'null://null'
-
-when@test:
-    framework:
-        mailer:
-            # this disables delivery of messages entirely
-            dsn: 'null://null'
+# yaml-language-server: $schema=../schema.json
+mailer:
+    dsn: '%env(MAILER_DSN)%'
