@@ -12,7 +12,6 @@
 namespace App\Repository;
 
 use App\Entity\Post;
-use App\Entity\Tag;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Tools\Pagination\OffsetPaginator;
 use Doctrine\ORM\Tools\Pagination\Window;
@@ -54,7 +53,7 @@ class PostRepository extends ServiceEntityRepository
     /**
      * @return WindowPage<Post>
      */
-    public function findLatest(int $page = 1, ?Tag $tag = null): WindowPage
+    public function findLatest(int $page = 1, ?string $tagName = null): WindowPage
     {
         $qb = $this->createQueryBuilder('p')
             ->addSelect('a', 't')
@@ -65,9 +64,13 @@ class PostRepository extends ServiceEntityRepository
             ->setParameter('now', new DatePoint())
         ;
 
-        if (null !== $tag) {
-            $qb->andWhere(':tag MEMBER OF p.tags')
-                ->setParameter('tag', $tag);
+        if (null !== $tagName) {
+            // Filter on a dedicated join instead of the 't' alias used by addSelect()
+            // so the posts are hydrated with all their tags, not only the one being
+            // filtered on.
+            $qb->innerJoin('p.tags', 'filterTag')
+                ->andWhere('filterTag.name = :tagName')
+                ->setParameter('tagName', $tagName);
         }
 
         return new OffsetPaginator()->paginate(
