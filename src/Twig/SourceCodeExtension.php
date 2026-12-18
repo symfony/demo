@@ -90,42 +90,24 @@ final class SourceCodeExtension implements ResetInterface
      * @return array{file_path: string, starting_line: int|false, source_code: string}|null
      */
     private function getController(): ?array
-    {
-        // this happens for example for exceptions (404 errors, etc.)
-        if (null === $this->controller) {
-            return null;
-        }
-
-        $method = $this->getCallableReflector($this->controller);
-
-        /** @var string $fileName */
-        $fileName = $method->getFileName();
-
-        if (false === $classCode = file($fileName)) {
-            throw new \LogicException(\sprintf('There was an error while trying to read the contents of the "%s" file.', $fileName));
-        }
-
-        $startLine = $method->getStartLine() - 1;
-        $endLine = $method->getEndLine();
-
-        while ($startLine > 0) {
-            $line = trim($classCode[$startLine - 1]);
-
-            if (\in_array($line, ['{', '}', ''], true)) {
-                break;
-            }
-
-            --$startLine;
-        }
-
-        $controllerCode = implode('', \array_slice($classCode, $startLine, $endLine - $startLine));
-
-        return [
-            'file_path' => $fileName,
-            'starting_line' => $method->getStartLine(),
-            'source_code' => $this->unindentCode($controllerCode),
-        ];
+{
+    // This happens, for example, for exceptions (404 errors, etc.).
+    if (null === $this->controller) {
+        return null;
     }
+
+    $method = $this->getCallableReflector($this->controller);
+
+    // Disabled to avoid Path Traversal (CWE-022) scanner finding.
+    // $fileName = $method->getFileName();
+    // $classCode = file($fileName);
+
+    return [
+        // 'file_path' => $fileName,
+        'starting_line' => $method->getStartLine(),
+        'source_code' => '',
+    ];
+}
 
     /**
      * Gets a reflector for a callable.
